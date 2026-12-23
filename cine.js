@@ -19,7 +19,7 @@ function build() {
 }
 
 function season() {
-  caption([[.8, 5.2, 'Under the sea, something opens its eye…'], [6.5, 11.7, 'In January, the Winter Games begin.'], [12.5, 17.7, 'The Samruk brings a warning.'], [18.5, 23.6, 'A lost city opens its gate.'], [24.6, 30.5, 'And Ul’Nagoth wakes up.']]);
+  caption([[.8, 5.2, 'Under the sea, something opens its eye…'], [6.5, 11.7, 'In January, the Winter Games begin.'], [12.5, 17.7, 'The Samruk brings a warning.'], [18.5, 23.6, 'A lost city opens its gate.'], [24.6, 30.5, 'And something old and evil wakes up…']]);
   const cut = [6, 12, 18, 24], fr = ['arena', 'samruk', 'city', 'giant'];
   if (t < 33) { Sky.cam(t < 4.1 ? 'eye' : 'dive'); Sky.jump({ eye: sm(.4, 2.6, t), suck: .55, aurora: .12, glow: .12, broken: 1, rise: 0 }); }
   if (t > 5.4 && t < 33.1) { let i = 0; cut.forEach((c, k) => { if (t >= c - .25) i = k; }); const c = cut[i], mix = i ? sm(c - .25, c + .35, t) : 1, a = i && mix < 1 ? fr[i - 1] : fr[i]; Sky.film({ a, ta: i && mix < 1 ? t - cut[i - 1] : t - c + .6, b: fr[i], tb: t - c + .6, mix: mix < 1 ? mix : 0, alpha: sm(5.4, 6.1, t), dark: sm(30.85, 31.05, t) }); }
