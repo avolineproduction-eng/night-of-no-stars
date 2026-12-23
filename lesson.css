@@ -103,7 +103,7 @@ main{position:fixed;inset:4rem 0 5.2rem;z-index:5;pointer-events:none}
 .mrk{display:flex;gap:.6rem;align-items:baseline;font-size:1.3rem;font-weight:700;padding:.12rem 0;border-bottom:1px solid var(--line)}.mrk span{flex:1;color:var(--c)}
 body.cine main,body.cine header,body.cine nav,body.cine #hud,body.eye main .stage>.sheet{visibility:hidden!important}body.eye #hud{display:none!important}
 /* cutscenes */
-#cine{position:fixed;inset:0;z-index:60;--bar:6.5vh}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:#000;animation:bar .7s ease-out}#cine::before{top:0}#cine::after{bottom:0;animation-name:bar2}
+#cine{position:fixed;inset:0;z-index:60;--bar:6.5vh}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:#000;animation:bar .7s ease-out}#cine::before,#cine::after{transition:transform .8s ease}#cine.pic::before{transform:translateY(-101%)}#cine.pic::after{transform:translateY(101%)}#cine::before{top:0}#cine::after{bottom:0;animation-name:bar2}
 @keyframes bar{from{transform:translateY(-100%)}}@keyframes bar2{from{transform:translateY(100%)}}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #cap{position:absolute;z-index:2;left:50%;bottom:calc(var(--bar) + 2.2vh);transform:translateX(-50%);width:min(66rem,90vw);text-align:center;font-size:2.35rem;line-height:1.3;font-weight:700;text-wrap:balance;text-shadow:0 0 .3rem #000,0 0 .9rem #000,0 .1rem .2rem #000;transition:opacity .35s}
@@ -128,3 +128,6 @@ body.cine main,body.cine header,body.cine nav,body.cine #hud,body.eye main .stag
 .vol input::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;margin-top:-.5rem;border-radius:50%;background:var(--ivory);border:0}.vol input::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ivory);border:0}
 .vol:focus-within{border-color:var(--ivory)}#cvol{position:absolute;z-index:3;left:1.2rem;bottom:calc((var(--bar) - 2.7rem)/2);opacity:.75}
 header a.btn{text-decoration:none;color:var(--ivory);display:grid;place-items:center}
+
+#cine.pic #cap{bottom:2.2vh;width:min(66rem,calc(100vw - 27rem))}
+@media(max-width:700px){#cine.pic #cap{bottom:calc(var(--bar) + 2.2vh);width:90vw}}
